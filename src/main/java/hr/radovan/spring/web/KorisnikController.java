@@ -5,10 +5,14 @@ import hr.radovan.spring.servis.KorisnikServis;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
@@ -36,7 +40,6 @@ public class KorisnikController {
 
     @GetMapping
     public String popis(Model model, HttpSession session) {
-        String isGreska = (String) session.getAttribute("greska");
         model.addAttribute("korisnici", servis.dohvatiSve());
         return "korisnici";
     }
@@ -48,7 +51,17 @@ public class KorisnikController {
     }
 
     @PostMapping
-    public String spremi(@ModelAttribute Korisnik korisnik) {
+    public String spremi(@ModelAttribute @Valid Korisnik korisnik, BindingResult bindingResult) {
+
+        if(bindingResult.hasErrors()) {
+            return "dodaj";
+        }
+
+        if(servis.postojiLiUsername(korisnik.getUsername())) {
+            bindingResult.addError(new FieldError("korisnik", "username", "Odabrani username već postoji!"));
+            return "dodaj";
+        }
+
         servis.spremi(korisnik);
         return "redirect:/korisnici";
     }

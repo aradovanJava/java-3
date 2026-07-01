@@ -21,14 +21,22 @@
             <div>
                 <label for="ime">Ime</label>
                 <input type="text" id="ime" th:field="*{ime}" placeholder="Ime i prezime">
+                <span style="color:red" th:errors="*{ime}"></span>
             </div>
             <div>
                 <label for="email">E-mail</label>
                 <input type="email" id="email" th:field="*{email}" placeholder="ime@example.com">
+                <span style="color:red" th:errors="*{email}"></span>
+            </div>
+            <div>
+                <label for="username">Korisničko ime</label>
+                <input type="text" id="username" th:field="*{username}" placeholder="npr. iprezime">
+                <span style="color:red" th:errors="*{username}"></span>
             </div>
             <div>
                 <label for="grad">Grad</label>
                 <input type="text" id="grad" th:field="*{grad}" placeholder="npr. Zagreb">
+                <span style="color:red" th:errors="*{grad}"></span>
             </div>
             <div style="display:flex; gap:0.6rem;">
                 <button type="submit" class="gumb">Spremi</button>

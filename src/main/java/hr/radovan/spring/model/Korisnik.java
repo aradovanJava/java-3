@@ -4,6 +4,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 
 /**
  * Entitet korisnika — mapira tablicu KORISNIK u H2 bazi.
@@ -15,9 +19,17 @@ public class Korisnik {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Size(min = 2, max = 100)
     private String ime;
+
+    @Email
+    @NotBlank
     private String email;
+
+    @Size(min = 3, max = 20)
     private String username;
+
+    @Size(min = 2, max = 30)
     private String grad;
 
     public Korisnik() {

@@ -16,4 +16,6 @@ public interface KorisnikServis {
     Korisnik azuriraj(Long id, Korisnik izmjene);
 
     void obrisi(Long id);
+
+    Boolean postojiLiUsername(String username);
 }

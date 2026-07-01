@@ -54,4 +54,9 @@ public class KorisnikServisImpl implements KorisnikServis {
     public void obrisi(Long id) {
         repo.deleteById(id);
     }
+
+    @Override
+    public Boolean postojiLiUsername(String username) {
+        return repo.findByUsername(username).isPresent();
+    }
 }
