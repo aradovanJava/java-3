@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Korisnici</title>
+    <link rel="stylesheet" th:href="@{/css/stil.css}" href="../../css/stil.css">
+</head>
+<body>
+<header class="traka">
+    <span class="logo">Spring MVC primjer</span>
+    <nav>
+        <a th:href="@{/korisnici}" href="#">Korisnici</a>
+        <a th:href="@{/korisnici/novi}" href="#">Dodaj</a>
+    </nav>
+    <span class="desno">
+        prijavljen: <span class="naglasak" sec:authentication="name">korisnik</span>
+        ·
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <button class="gumb sekundarni" style="padding:0.2rem 0.6rem">Odjava</button>
+        </form>
+    </span>
+</header>
+
+<main>
+    <p class="kicker">GET · popis</p>
+    <h1>Korisnici</h1>
+
+    <div class="kartica">
+        <table>
+            <thead>
+            <tr><th>#</th><th>Ime</th><th>E-mail</th><th>Grad</th><th>Akcije</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="k : ${korisnici}">
+                <td th:text="${k.id}">1</td>
+                <td th:text="${k.ime}">Ana</td>
+                <td th:text="${k.email}">ana@example.com</td>
+                <td th:text="${k.grad}">Zagreb</td>
+                <td style="display:flex; gap:0.4rem;">
+                    <a th:href="@{/korisnici/{id}/uredi(id=${k.id})}" href="#"
+                       class="gumb" style="padding:0.25rem 0.6rem">Uredi</a>
+                    <!-- DELETE preko skrivenog _method polja -->
+                    <form th:action="@{/korisnici/{id}(id=${k.id})}" method="post"
+                          onsubmit="return confirm('Obrisati korisnika?');">
+                        <input type="hidden" name="_method" value="delete"/>
+                        <button class="gumb sekundarni" style="padding:0.25rem 0.6rem; background:#b3402b">
+                            Obriši
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <p style="margin-top:1rem">
+            <a th:href="@{/korisnici/novi}" href="#" class="gumb">+ Dodaj korisnika</a>
+        </p>
+    </div>
+</main>
+</body>
+</html>

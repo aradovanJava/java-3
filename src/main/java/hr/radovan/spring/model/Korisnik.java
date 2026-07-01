@@ -1,0 +1,42 @@
+package hr.radovan.spring.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+/**
+ * Entitet korisnika — mapira tablicu KORISNIK u H2 bazi.
+ */
+@Entity
+public class Korisnik {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String ime;
+    private String email;
+    private String grad;
+
+    public Korisnik() {
+    }
+
+    public Korisnik(String ime, String email, String grad) {
+        this.ime = ime;
+        this.email = email;
+        this.grad = grad;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getIme() { return ime; }
+    public void setIme(String ime) { this.ime = ime; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getGrad() { return grad; }
+    public void setGrad(String grad) { this.grad = grad; }
+}

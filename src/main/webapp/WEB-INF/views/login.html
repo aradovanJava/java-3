@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="hr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Prijava</title>
+    <link rel="stylesheet" th:href="@{/css/stil.css}" href="../../css/stil.css">
+</head>
+<body>
+<header class="traka">
+    <span class="logo">Spring MVC primjer</span>
+</header>
+
+<main style="max-width:420px">
+    <p class="kicker">Spring Security · prijava</p>
+    <h1>Prijava</h1>
+
+    <div class="kartica">
+        <p class="greska" th:if="${param.error}">Pogrešno korisničko ime ili lozinka.</p>
+        <p class="naglasak" th:if="${param.odjava}">Odjavljeni ste.</p>
+
+        <!-- POST /login obrađuje Spring Security; CSRF token Thymeleaf doda automatski -->
+        <form th:action="@{/login}" method="post" action="#">
+            <div>
+                <label for="username">Korisničko ime</label>
+                <input type="text" id="username" name="username" autofocus>
+            </div>
+            <div>
+                <label for="password">Lozinka</label>
+                <input type="text" id="password" name="password" style="-webkit-text-security:disc">
+            </div>
+            <button type="submit" class="gumb">Prijava</button>
+        </form>
+        <p class="napomena" style="margin-top:1rem">
+            Demo: <code>ana / tajna</code> (ADMIN) · <code>ivo / 123</code> (USER)
+        </p>
+    </div>
+</main>
+</body>
+</html>
