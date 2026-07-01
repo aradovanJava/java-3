@@ -26,10 +26,19 @@
     <p class="kicker">GET · popis</p>
     <h1>Korisnici</h1>
 
+    <span th:if="${greska == 'true'}">
+        <p class="naglasak" th:if="${greska}">Dogodila se pogreška u radu aplikacije!</p>
+    </span>
     <div class="kartica">
         <table>
             <thead>
-            <tr><th>#</th><th>Ime</th><th>E-mail</th><th>Grad</th><th>Akcije</th></tr>
+            <tr>
+                <th>#</th>
+                <th>Ime</th>
+                <th>E-mail</th>
+                <th>Grad</th>
+                <th sec:authorize="hasRole('ADMIN')">Akcije</th>
+            </tr>
             </thead>
             <tbody>
             <tr th:each="k : ${korisnici}">
@@ -37,7 +46,7 @@
                 <td th:text="${k.ime}">Ana</td>
                 <td th:text="${k.email}">ana@example.com</td>
                 <td th:text="${k.grad}">Zagreb</td>
-                <td style="display:flex; gap:0.4rem;">
+                <td sec:authorize="hasRole('ADMIN')" style="display:flex; gap:0.4rem;">
                     <a th:href="@{/korisnici/{id}/uredi(id=${k.id})}" href="#"
                        class="gumb" style="padding:0.25rem 0.6rem">Uredi</a>
                     <!-- DELETE preko skrivenog _method polja -->

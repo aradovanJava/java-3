@@ -2,9 +2,16 @@ package hr.radovan.spring.web;
 
 import hr.radovan.spring.model.Korisnik;
 import hr.radovan.spring.servis.KorisnikServis;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
 
 /**
  * Web controller — vraća Thymeleaf poglede (preglednik).
@@ -18,6 +25,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @Controller
 @RequestMapping("/korisnici")
+@SessionAttributes({"greska"})
 public class KorisnikController {
 
     private final KorisnikServis servis;
@@ -27,7 +35,8 @@ public class KorisnikController {
     }
 
     @GetMapping
-    public String popis(Model model) {
+    public String popis(Model model, HttpSession session) {
+        String isGreska = (String) session.getAttribute("greska");
         model.addAttribute("korisnici", servis.dohvatiSve());
         return "korisnici";
     }
@@ -52,9 +61,31 @@ public class KorisnikController {
     }
 
     @PutMapping("/{id}")
-    public String azuriraj(@PathVariable("id") Long id, @ModelAttribute Korisnik korisnik) {
-        servis.azuriraj(id, korisnik);
-        return "redirect:/korisnici";
+    public String azuriraj(@PathVariable("id") Long id,
+                           @ModelAttribute Korisnik korisnik,
+                           Model model,
+                           HttpServletRequest req) {
+
+        // Source - https://stackoverflow.com/a/12428385
+        // Posted by Fritz, modified by community. See post 'Timeline' for change history
+        // Retrieved 2026-07-01, License - CC BY-SA 3.0
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
+
+        Optional<Korisnik> spremljeniKorisnik = servis.dohvati(id);
+
+        if(spremljeniKorisnik.isPresent()
+                && spremljeniKorisnik.get().getUsername().equals(username))
+        {
+            servis.azuriraj(id, korisnik);
+            model.addAttribute("greska", "false");
+            return "redirect:/korisnici";
+        }
+        else {
+            model.addAttribute("greska", "true");
+            return "redirect:/korisnici";
+        }
     }
 
     @DeleteMapping("/{id}")

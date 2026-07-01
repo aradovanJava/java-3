@@ -2,6 +2,7 @@ package hr.radovan.spring.repo;
 
 import hr.radovan.spring.model.Korisnik;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 

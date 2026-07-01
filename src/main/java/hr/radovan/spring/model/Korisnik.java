@@ -17,14 +17,16 @@ public class Korisnik {
 
     private String ime;
     private String email;
+    private String username;
     private String grad;
 
     public Korisnik() {
     }
 
-    public Korisnik(String ime, String email, String grad) {
+    public Korisnik(String ime, String email, String username, String grad) {
         this.ime = ime;
         this.email = email;
+        this.username = username;
         this.grad = grad;
     }
 
@@ -39,4 +41,12 @@ public class Korisnik {
 
     public String getGrad() { return grad; }
     public void setGrad(String grad) { this.grad = grad; }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
 }
