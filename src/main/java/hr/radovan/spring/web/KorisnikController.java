@@ -12,7 +12,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
-import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
@@ -66,11 +65,29 @@ public class KorisnikController {
         return "redirect:/korisnici";
     }
 
+    private String dohvatiUsernamePrijavljenogKorisnika() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication.getName();
+    }
+
     @GetMapping("/{id}/uredi")
     public String obrazacUredi(@PathVariable("id") Long id, Model model) {
-        Korisnik k = servis.dohvati(id).orElseThrow();
-        model.addAttribute("korisnik", k);
-        return "uredi";
+
+        String username = dohvatiUsernamePrijavljenogKorisnika();
+
+        Optional<Korisnik> spremljeniKorisnik = servis.dohvati(id);
+
+        if(spremljeniKorisnik.isPresent()
+                && spremljeniKorisnik.get().getUsername().equals(username))
+        {
+            Korisnik k = servis.dohvati(id).orElseThrow();
+            model.addAttribute("korisnik", k);
+            return "uredi";
+        }
+        else {
+            model.addAttribute("greska", "true");
+            return "redirect:/korisnici";
+        }
     }
 
     @PutMapping("/{id}")
@@ -83,8 +100,7 @@ public class KorisnikController {
         // Posted by Fritz, modified by community. See post 'Timeline' for change history
         // Retrieved 2026-07-01, License - CC BY-SA 3.0
 
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String username = authentication.getName();
+        String username = dohvatiUsernamePrijavljenogKorisnika();
 
         Optional<Korisnik> spremljeniKorisnik = servis.dohvati(id);
 
